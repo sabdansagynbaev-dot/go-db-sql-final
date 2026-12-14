@@ -44,16 +44,20 @@ func TestAddGetDelete(t *testing.T) {
 	number, err := store.Add(parcel)
 	require.NoError(t, err)
 	require.NotZero(t, number)
+
 	// get
 	// получите только что добавленную посылку, убедитесь в отсутствии ошибки
 	// проверьте, что значения всех полей в полученном объекте совпадают со значениями полей в переменной parcel
 	receivedParcel, err := store.Get(number)
 	require.NoError(t, err)
-	assert.Equal(t, parcel.Address, receivedParcel.Address)
-	assert.Equal(t, parcel.Client, receivedParcel.Client)
-	assert.Equal(t, parcel.Status, receivedParcel.Status)
-	assert.Equal(t, parcel.CreatedAt, receivedParcel.CreatedAt)
-	assert.Equal(t, number, receivedParcel.Number)
+
+	parcel.Number = number
+	assert.Equal(t, parcel, receivedParcel)
+	//assert.Equal(t, parcel.Address, receivedParcel.Address)
+	//assert.Equal(t, parcel.Client, receivedParcel.Client)
+	//assert.Equal(t, parcel.Status, receivedParcel.Status)
+	//assert.Equal(t, parcel.CreatedAt, receivedParcel.CreatedAt)
+	//assert.Equal(t, number, receivedParcel.Number)
 
 	// delete
 	// удалите добавленную посылку, убедитесь в отсутствии ошибки
